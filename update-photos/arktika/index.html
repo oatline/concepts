@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARKTIKA · Промышленное холодильное оборудование</title>
+<meta name="description" content="Проектирование, производство и монтаж промышленных холодильных систем для складов и производств.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F4F5;--w:#fff;--ink:#16191D;--mut:#6B727B;--line:#DCDFE3;--ac:#F26B1D;--ac2:#D85A10;--dk:#1B1E23}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.w{max-width:1280px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.04}
+h2{font-size:clamp(30px,3.8vw,48px)}
+.mono{font:400 12px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.mono b{color:var(--ac);font-weight:400}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:6px;font:600 15px Manrope;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn-ac{background:var(--ac);color:#fff}.btn-ac:hover{background:var(--ac2)}
+.btn-ln{border-color:var(--ink);background:none;color:var(--ink)}.btn-ln:hover{background:var(--ink);color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px Manrope;letter-spacing:.04em}
+.logo small{display:block;font:500 10px/1.2 Manrope;letter-spacing:0;color:var(--mut);text-transform:lowercase}
+nav{display:flex;gap:28px;font-size:14px;font-weight:500}nav a:hover{color:var(--ac)}
+.burger{display:none;background:none;border:0;cursor:pointer}
+/* hero */
+.hero{position:relative;background:var(--w);overflow:hidden;border-bottom:1px solid var(--line)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.5;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent 60%);mask-image:linear-gradient(90deg,#000 30%,transparent 60%)}
+.hero .w{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:72px;position:relative}
+.hero h1{font-size:clamp(40px,5.4vw,74px);margin:22px 0 22px}
+.hero p{font-size:19px;color:var(--mut);max-width:34ch;margin-bottom:34px}
+.hero .img{position:relative}
+.hero .img img{border-radius:10px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.spec{position:absolute;left:-28px;bottom:28px;background:var(--dk);color:#fff;padding:18px 22px;border-radius:8px;display:grid;gap:4px;min-width:220px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.spec .mono{color:#9aa1ab}.spec b{font:700 28px Manrope}.spec b span{color:var(--ac)}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);background:var(--w);border-bottom:1px solid var(--line);padding:0 max(0px,calc((100% - 1224px)/2))}
+.kpi div:first-child{border-left:1px solid var(--line)}
+.kpi div{padding:30px 28px;border-right:1px solid var(--line)}.kpi div:last-child{border:0}
+.kpi b{display:block;font:700 40px Manrope;letter-spacing:-.03em}.kpi span{color:var(--mut);font-size:14px}
+section{padding:100px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+/* products */
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.prod{background:var(--w);padding:32px;display:flex;flex-direction:column;min-height:300px;transition:.2s}
+.prod:hover{background:#FFF7F2}
+.prod .ic{width:52px;height:52px;border-radius:8px;background:var(--bg);display:grid;place-items:center;margin-bottom:auto}
+.prod svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.prod h3{font-size:22px;margin:36px 0 8px}.prod p{color:var(--mut);font-size:14px}
+.prod .rng{margin-top:18px;display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:16px}
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.case{background:var(--w);border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:.25s}
+.case:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.08)}
+.case img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.case .b{padding:24px}.case h3{font-size:19px;margin:10px 0 14px}
+.case dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px}
+.case dt{color:var(--mut)}.case dd{margin:0;font-weight:600}
+.temp{display:inline-block;font:400 13px "JetBrains Mono";background:#EAF2FF;color:#2D5BBF;padding:4px 10px;border-radius:4px}
+/* process */
+.dark{background:var(--dk);color:#fff}
+.dark .mono{color:#8b929c}
+.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #333840}
+.proc div{padding:30px 28px 0 0}
+.proc b{font:400 13px "JetBrains Mono";color:var(--ac)}
+.proc h3{font-size:22px;margin:14px 0 10px}.proc p{color:#a3a9b2;font-size:14px;max-width:28ch}
+/* request */
+.req{display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden;background:var(--w);border:1px solid var(--line)}
+.req .l{background:var(--ac);color:#fff;padding:52px;position:relative;overflow:hidden}
+.req .l:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 70%);mask-image:linear-gradient(200deg,#000,transparent 70%)}
+.req .l p{opacity:.9;margin-top:16px;max-width:36ch;position:relative;z-index:1}
+.req .l h2{position:relative;z-index:1}
+.req form{padding:52px;display:grid;gap:14px}
+.req label{font-size:13px;color:var(--mut);display:grid;gap:6px}
+.req input,.req select,.req textarea{border:1px solid var(--line);border-radius:6px;padding:14px 16px;font:inherit;background:var(--bg);outline:none;color:var(--ink)}
+.req input:focus,.req select:focus,.req textarea:focus{border-color:var(--ac)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{display:none;color:#1d8a4b;font-size:14px}
+.clients{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;opacity:.55;font:700 22px Manrope;letter-spacing:.06em}
+footer{background:var(--dk);color:#9aa1ab;padding:48px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+@media(max-width:1000px){.hero .w{grid-template-columns:1fr}.spec{left:16px}.kpi{grid-template-columns:1fr 1fr}.kpi div:nth-child(2){border-right:0}.kpi div{border-bottom:1px solid var(--line)}.prods,.cases{grid-template-columns:1fr 1fr}.proc{grid-template-columns:1fr 1fr;gap:20px 0}.req{grid-template-columns:1fr}}
+@media(max-width:680px){nav,header .btn{display:none}.burger{display:block}nav.open{display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:#fff;padding:20px 28px;border-bottom:1px solid var(--line)}.hero .w{padding-top:40px}.prods,.cases,.proc{grid-template-columns:1fr}.kpi b{font-size:30px}.kpi div:first-child{border-left:0}.kpi div{padding:22px 20px}section{padding:72px 0}.req .l,.req form{padding:30px 24px}.r2{grid-template-columns:1fr}.prod{min-height:0}.clients{font-size:16px;justify-content:center}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <a href="#" class="logo"><svg width="34" height="30" viewBox="0 0 34 30"><path d="M17 1 1 29h9l7-12.5L24 29h9z" fill="#F26B1D"/><path d="M17 16.5 13.5 23h7z" fill="#16191D"/></svg><span>ARKTIKA<small>промышленное холодильное оборудование</small></span></a>
+ <nav id="nav"><a href="#prods">Продукция</a><a href="#cases">Кейсы</a><a href="#proc">Как работаем</a><a href="#req">Контакты</a></nav>
+ <a href="#req" class="btn btn-ac">Получить КП →</a>
+ <button class="burger" aria-label="Меню" onclick="nav.classList.toggle('open')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16191D" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main>
+<section class="hero" style="padding:0"><div class="grid-bg"></div><div class="w">
+ <div><div class="mono"><b>●</b> Проектирование · производство · монтаж</div>
+  <h1>Холод для складов и производств</h1>
+  <p>Промышленные холодильные системы под ключ: от расчёта нагрузки до запуска и сервиса.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#req" class="btn btn-ac">Рассчитать проект →</a><a href="#cases" class="btn btn-ln">Смотреть кейсы</a></div></div>
+ <div class="img"><img src="https://images.unsplash.com/photo-1620203853151-496c7228306c?auto=format&fit=crop&w=2000&q=80" alt="Холодильные агрегаты ARKTIKA в цеху"><div class="spec"><span class="mono">Диапазон температур</span><b>−35…<span>+12</span> °C</b><span class="mono">мощность до 2 МВт</span></div></div>
+</div></section>
+<div class="kpi"><div><b>15+</b><span>лет на рынке</span></div><div><b>300+</b><span>реализованных объектов</span></div><div><b>24/7</b><span>сервис по всей России</span></div><div><b>−30%</b><span>энергопотребления в среднем</span></div></div>
+
+<section id="prods"><div class="w">
+ <div class="head"><div><div class="mono">01 / Продукция</div><h2 style="margin-top:14px">Решения под любую<br>температурную задачу</h2></div><a href="#req" class="btn btn-ln">Каталог в PDF</a></div>
+ <div class="prods">
+  <a href="#req" class="prod"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M7 9h10M7 13h6"/></svg></span><h3>Холодильные агрегаты</h3><p>Компрессорно-конденсаторные блоки на базе Bitzer и Copeland.</p><div class="rng"><span class="temp">−40…+10 °C</span><span>→</span></div></a>
+  <a href="#req" class="prod"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6 4 18"/></svg></span><h3>Камеры шоковой заморозки</h3><p>Быстрая заморозка продукции без потери качества.</p><div class="rng"><span class="temp">до −35 °C</span><span>→</span></div></a>
+  <a href="#req" class="prod"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M7 21v-7h10v7"/></svg></span><h3>Холодильные склады</h3><p>Многотемпературные склады и распределительные центры.</p><div class="rng"><span class="temp">−25…+8 °C</span><span>→</span></div></a>
+  <a href="#req" class="prod"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></span><h3>Чиллеры и драйкулеры</h3><p>Охлаждение технологических процессов и вентиляции.</p><div class="rng"><span class="temp">+5…+15 °C</span><span>→</span></div></a>
+  <a href="#req" class="prod"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v6H4zM4 14h16v6H4z"/></svg></span><h3>Сэндвич-панели и двери</h3><p>Изоляция камер, скоростные и откатные двери.</p><div class="rng"><span class="temp">PIR · PUR</span><span>→</span></div></a>
+  <a href="#req" class="prod"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><h3>Сервис и модернизация</h3><p>Обслуживание, ремонт и перевод на экологичные хладагенты.</p><div class="rng"><span class="temp">24/7</span><span>→</span></div></a>
+ </div>
+</div></section>
+
+<section id="cases" style="padding-top:0"><div class="w">
+ <div class="head"><div><div class="mono">02 / Кейсы</div><h2 style="margin-top:14px">Объекты, которые<br>работают каждый день</h2></div></div>
+ <div class="cases">
+  <div class="case"><img src="https://images.unsplash.com/photo-1661157072508-c34b1dc84b94?auto=format&fit=crop&w=900&q=80" alt="Складской комплекс"><div class="b"><span class="temp">+2…+8 °C</span><h3>Складской комплекс для ритейла, 12 000 м²</h3><dl><dt>Срок</dt><dd>4 месяца</dd><dt>Экономия</dt><dd>−28% энергии</dd></dl></div></div>
+  <div class="case"><img src="https://images.unsplash.com/photo-1652211955967-99c892925469?auto=format&fit=crop&w=900&q=80" alt="Производство продуктов"><div class="b"><span class="temp">−18 °C</span><h3>Производство замороженных продуктов</h3><dl><dt>Срок</dt><dd>3 месяца</dd><dt>Мощность</dt><dd>850 кВт</dd></dl></div></div>
+  <div class="case"><img src="https://images.unsplash.com/photo-1766793110924-98e05b48eadc?auto=format&fit=crop&w=900&q=80" alt="Логистический центр"><div class="b"><span class="temp">−25 °C</span><h3>Логистический центр, Подмосковье</h3><dl><dt>Срок</dt><dd>6 месяцев</dd><dt>Объём</dt><dd>40 000 м³</dd></dl></div></div>
+ </div>
+</div></section>
+
+<section id="proc" class="dark"><div class="w">
+ <div class="head"><div><div class="mono">03 / Как работаем</div><h2 style="margin-top:14px">Один подрядчик<br>от расчёта до сервиса</h2></div><p style="color:#a3a9b2;max-width:36ch">Фиксируем сроки и стоимость в договоре. Гарантия на оборудование и монтаж 3 года.</p></div>
+ <div class="proc">
+  <div><b>01</b><h3>Аудит и расчёт</h3><p>Выезжаем на объект, считаем тепловую нагрузку и подбираем оборудование.</p></div>
+  <div><b>02</b><h3>Проект</h3><p>Готовим проект, смету и график работ за 10 рабочих дней.</p></div>
+  <div><b>03</b><h3>Производство и монтаж</h3><p>Собираем агрегаты на своём заводе и монтируем своими бригадами.</p></div>
+  <div><b>04</b><h3>Запуск и сервис</h3><p>Пусконаладка, обучение персонала и сервис 24/7.</p></div>
+ </div>
+</div></section>
+
+<section style="padding:56px 0;background:#fff;border-bottom:1px solid var(--line)"><div class="w clients"><span>АГРОКОМ</span><span>NORDFOOD</span><span>ЛОГИСТ-М</span><span>ФРЕШ ЛАЙН</span><span>МЯСОПРОМ</span></div></section>
+
+<section id="req"><div class="w"><div class="req">
+ <div class="l"><div class="mono" style="color:#ffd9c2">04 / Заявка</div><h2 style="margin-top:14px">Рассчитаем проект для вашего бизнеса</h2><p>Пришлём коммерческое предложение с подбором оборудования и сроками в течение 1 рабочего дня.</p></div>
+ <form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.reset()">
+  <div class="r2"><label>Тип объекта<select><option>Склад</option><option>Производство</option><option>Распределительный центр</option><option>Другое</option></select></label><label>Температура<select><option>+2…+8 °C</option><option>−18 °C</option><option>−25 °C и ниже</option><option>Несколько режимов</option></select></label></div>
+  <label>Площадь или объём<input placeholder="Например, 2 000 м²"></label>
+  <div class="r2"><label>Компания<input required placeholder="Название"></label><label>Телефон<input required type="tel" placeholder="+7"></label></div>
+  <button class="btn btn-ac" style="justify-content:center">Получить КП →</button><span class="ok">Заявка принята. Инженер свяжется с вами в течение рабочего дня.</span>
+ </form>
+</div></div></section>
+</main>
+<footer><div class="w"><span class="logo" style="color:#fff">ARKTIKA</span><span>Концепт сайта · дизайн и вёрстка oatline</span><span>© 2026</span></div></footer>
+</body>
+</html>

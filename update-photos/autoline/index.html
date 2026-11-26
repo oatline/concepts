@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUTOLINE · Авто из Китая под ключ</title>
+<meta name="description" content="Подбор, покупка и доставка автомобилей из Китая под ключ. Прозрачные цены, растаможка и гарантия.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090B10;--s1:#10131A;--s2:#161A23;--line:#232835;--ink:#EEF1F6;--mut:#8A93A6;--ac:#3D82F6;--ac2:#6EA4FF;--ok:#3DD68C;--warn:#F2A33A;--r:18px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08}
+h2{font-size:clamp(28px,3.6vw,44px)}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:500;font-size:15px;border:1px solid transparent;cursor:pointer;transition:.25s;font-family:inherit}
+.btn-ac{background:var(--ac);color:#fff}.btn-ac:hover{background:var(--ac2)}
+.btn-gh{border-color:var(--line);color:var(--ink);background:transparent}.btn-gh:hover{border-color:var(--ac)}
+.arr{width:16px;height:16px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(9,11,16,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font:600 18px Unbounded;letter-spacing:.02em}
+.logo svg{width:26px;height:26px}
+nav{display:flex;gap:28px;font-size:14px;color:var(--mut)}nav a:hover{color:var(--ink)}
+.burger{display:none;background:none;border:0;color:var(--ink);cursor:pointer}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 56px}
+.hero:before{content:"";position:absolute;right:-10%;top:-20%;width:70%;height:120%;background:radial-gradient(closest-side,rgba(61,130,246,.28),transparent);pointer-events:none}
+.hero .w.g{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:32px;position:relative}
+.hero h1{font-size:clamp(36px,4.8vw,64px);margin:18px 0 18px}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero p.lead{font-size:19px;color:var(--mut);max-width:30ch}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero-img{position:relative}
+.hero-img img{width:100%;border-radius:24px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line)}
+.stats div{padding:22px 0 0}.stats b{display:block;font:600 30px Unbounded}.stats span{color:var(--mut);font-size:14px}
+/* catalog */
+section{padding:88px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--mut);cursor:pointer;background:none;font-family:inherit}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.car{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:.3s}
+.car:hover{border-color:#34405a;transform:translateY(-4px)}
+.car .ph{position:relative;background:#0d1016}
+.car .ph img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.badge{position:absolute;left:14px;top:14px;font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(9,11,16,.75);display:flex;gap:6px;align-items:center}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.car .b{padding:20px 22px 22px}
+.car h3{font:600 18px Onest;letter-spacing:0}
+.specs{display:flex;gap:14px;color:var(--mut);font-size:13px;margin:8px 0 18px;flex-wrap:wrap}
+.price{display:flex;justify-content:space-between;align-items:center}
+.price b{font:600 22px Unbounded}
+.price small{display:block;color:var(--mut);font-size:12px}
+.go{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
+.car:hover .go{background:var(--ac);border-color:var(--ac)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;position:relative}
+.step{padding:28px 22px 0 0;position:relative}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--ac);color:var(--ac2);font:600 15px Unbounded;background:var(--bg);position:relative;z-index:1}
+.steps:before{content:"";position:absolute;left:22px;right:10%;top:50px;height:1px;background:linear-gradient(90deg,var(--ac),var(--line))}
+.step h3{font:600 17px Onest;margin:20px 0 8px;letter-spacing:0}
+.step p{color:var(--mut);font-size:14px}
+.step small{display:inline-block;margin-top:12px;font-size:12px;color:var(--ac2)}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card svg{width:30px;height:30px;stroke:var(--ac2);fill:none;stroke-width:1.6;margin-bottom:22px}
+.card h3{font:600 17px Onest;margin-bottom:8px;letter-spacing:0}.card p{color:var(--mut);font-size:14px}
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--s1)}
+.calc .l{padding:48px;background:linear-gradient(160deg,#122247,#0b1020 60%)}
+.calc .l p{color:#b5c2dd;margin:16px 0 28px;max-width:38ch}
+.calc ul{list-style:none;padding:0;display:grid;gap:12px;font-size:15px}
+.calc li:before{content:"✓";color:var(--ac2);margin-right:10px}
+.calc form{padding:48px;display:grid;gap:14px}
+.calc label{font-size:13px;color:var(--mut);display:grid;gap:6px}
+.calc input,.calc select{background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);font:inherit;outline:none}
+.calc input:focus,.calc select:focus{border-color:var(--ac)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.calc .note{font-size:12px;color:var(--mut)}
+.ok{display:none;padding:16px;border-radius:12px;background:rgba(61,214,140,.1);color:var(--ok);font-size:14px}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev .stars{color:#F5C44E;letter-spacing:3px;margin-bottom:14px}
+.rev p{color:#c9d0dc;font-size:15px}
+.who{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:14px}
+.ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 14px Unbounded;background:var(--s2);color:var(--ac2)}
+.who small{display:block;color:var(--mut);font-size:12px}
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:500;font-size:17px}
+summary:after{content:"+";color:var(--ac2);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin-top:12px;max-width:60ch}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+/* responsive */
+@media(max-width:1000px){.hero .w.g{grid-template-columns:1fr}.hero-img{order:-1}.hero-img img{-webkit-mask-image:none;mask-image:none}.cars,.revs{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr;gap:8px}.steps:before{left:22px;right:auto;top:28px;bottom:40px;width:1px;height:auto;background:linear-gradient(var(--ac),var(--line))}.step{display:grid;grid-template-columns:44px 1fr;column-gap:18px;padding-top:8px}.step h3{margin:8px 0 4px}.step>*:not(:first-child){grid-column:2}.calc,.faq{grid-template-columns:1fr}}
+@media(max-width:720px){nav,header .btn{display:none}.burger{display:block}nav.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--bg);padding:20px 24px;border-bottom:1px solid var(--line)}.hero{padding-top:32px}.stats{grid-template-columns:1fr 1fr}.cars,.revs,.why{grid-template-columns:1fr}section{padding:64px 0}.calc .l,.calc form{padding:28px}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <a href="#" class="logo"><svg viewBox="0 0 26 26"><path d="M13 2 2 24h6.2L13 13.6 17.8 24H24z" fill="#3D82F6"/><path d="M13 13.6 10.4 19h5.2z" fill="#EEF1F6"/></svg>AUTOLINE</a>
+ <nav id="nav"><a href="#catalog">Каталог</a><a href="#steps">Как мы работаем</a><a href="#why">Преимущества</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a></nav>
+ <a href="#calc" class="btn btn-ac">Рассчитать стоимость</a>
+ <button class="burger" aria-label="Меню" onclick="document.getElementById('nav').classList.toggle('open')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+
+<main>
+<section class="hero"><div class="w g">
+ <div>
+  <div class="eyebrow">Подбор · доставка · растаможка</div>
+  <h1>Авто из Китая<br><em>под ключ</em></h1>
+  <p class="lead">Подберём, проверим и привезём автомобиль с прозрачной ценой без скрытых платежей.</p>
+  <div class="cta"><a href="#catalog" class="btn btn-ac">Смотреть каталог <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a href="#steps" class="btn btn-gh">Как это работает</a></div>
+ </div>
+ <div class="hero-img"><img src="https://images.unsplash.com/photo-1610475426610-9d49bac9e278?auto=format&fit=crop&w=2000&q=80" alt="Кроссовер из Китая в студийном свете"></div>
+</div>
+<div class="w"><div class="stats"><div><b>1 200+</b><span>авто доставлено</span></div><div><b>от 30</b><span>дней доставка</span></div><div><b>0 ₽</b><span>скрытых платежей</span></div><div><b>2 года</b><span>гарантии на авто</span></div></div></div>
+</section>
+
+<section id="catalog"><div class="w">
+ <div class="head"><div><div class="eyebrow">Каталог</div><h2 style="margin-top:12px">Автомобили в наличии<br>и под заказ</h2></div>
+ <div class="chips"><button class="chip on">Все</button><button class="chip">Chery</button><button class="chip">Geely</button><button class="chip">Haval</button><button class="chip">Электро</button></div></div>
+ <div class="cars">
+  <a href="#calc" class="car"><div class="ph"><img src="https://images.unsplash.com/photo-1780690165069-32978b08e556?auto=format&fit=crop&w=900&q=80" alt="BYD Song Plus"><span class="badge"><i></i>В наличии</span></div><div class="b"><h3>BYD Song Plus</h3><div class="specs"><span>2025</span><span>1.5 DM-i · гибрид</span><span>FWD</span></div><div class="price"><div><small>под ключ в РФ</small><b>2 590 000 ₽</b></div><span class="go"><svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></div></a>
+  <a href="#calc" class="car"><div class="ph"><img src="https://images.unsplash.com/photo-1757922589650-136e4e9d877a?auto=format&fit=crop&w=900&q=80" alt="Geely Monjaro"><span class="badge"><i style="background:var(--ac)"></i>В пути</span></div><div class="b"><h3>Geely Monjaro</h3><div class="specs"><span>2025</span><span>2.0 T · 238 л.с.</span><span>AWD</span></div><div class="price"><div><small>под ключ в РФ</small><b>3 290 000 ₽</b></div><span class="go"><svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></div></a>
+  <a href="#calc" class="car"><div class="ph"><img src="https://images.unsplash.com/photo-1628711956301-9e6768d8331b?auto=format&fit=crop&w=900&q=80" alt="Haval Jolion"><span class="badge"><i style="background:var(--warn)"></i>Под заказ</span></div><div class="b"><h3>Haval Jolion</h3><div class="specs"><span>2025</span><span>1.5 T · 143 л.с.</span><span>FWD</span></div><div class="price"><div><small>под ключ в РФ</small><b>2 190 000 ₽</b></div><span class="go"><svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></div></a>
+ </div>
+</div></section>
+
+<section id="steps" style="background:var(--s1);border-block:1px solid var(--line)"><div class="w">
+ <div class="head"><div><div class="eyebrow">Как мы работаем</div><h2 style="margin-top:12px">Пять шагов до ключей</h2></div><p style="color:var(--mut);max-width:36ch">На каждом этапе вы получаете фото, документы и трек-номер. Оплата частями, по факту.</p></div>
+ <div class="steps">
+  <div class="step"><h3>Консультация</h3><p>Обсуждаем бюджет и задачи, подбираем 3–5 вариантов.</p><small>1 день</small></div>
+  <div class="step"><h3>Покупка и проверка</h3><p>Проверяем авто на месте, присылаем фото и видеоотчёт.</p><small>3–5 дней</small></div>
+  <div class="step"><h3>Доставка</h3><p>Везём морем или ж/д со страховкой груза.</p><small>от 20 дней</small></div>
+  <div class="step"><h3>Растаможка</h3><p>Оформляем ЭПТС, СБКТС и все документы.</p><small>5–7 дней</small></div>
+  <div class="step"><h3>Выдача</h3><p>Передаём авто в вашем городе или везём до двери.</p><small>в день прибытия</small></div>
+ </div>
+</div></section>
+
+<section id="why"><div class="w">
+ <div class="head"><div><div class="eyebrow">Почему мы</div><h2 style="margin-top:12px">Спокойная покупка<br>без сюрпризов</h2></div></div>
+ <div class="why">
+  <div class="card"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Гарантия 2 года</h3><p>Сервис и запчасти у официальных партнёров.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24"><path d="M7 4h7a4 4 0 0 1 0 8H7zM7 12v8M5 16h8"/></svg><h3>Фиксированная цена</h3><p>Цена в договоре не меняется, даже если вырос курс.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><h3>Сроки в договоре</h3><p>Если задерживаем, платим неустойку.</p></div>
+  <div class="card"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg><h3>Личный менеджер</h3><p>На связи в мессенджере с 9 до 21 без выходных.</p></div>
+ </div>
+</div></section>
+
+<section id="calc" style="padding-top:0"><div class="w"><div class="calc">
+ <div class="l"><div class="eyebrow" style="color:#9fb6e6">Расчёт за 15 минут</div><h2 style="margin-top:14px">Узнайте точную<br>цену под ключ</h2><p>Пришлём расчёт с доставкой, растаможкой и оформлением. Это бесплатно и ни к чему не обязывает.</p><ul><li>3–5 вариантов под ваш бюджет</li><li>Полная смета без скрытых платежей</li><li>Сроки доставки в ваш город</li></ul></div>
+ <form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.reset()">
+  <div class="row2"><label>Марка<select><option>Любая</option><option>Chery</option><option>Geely</option><option>Haval</option><option>Changan</option><option>Li Auto</option></select></label><label>Бюджет<select><option>до 2,5 млн ₽</option><option>2,5–3,5 млн ₽</option><option>3,5–5 млн ₽</option><option>от 5 млн ₽</option></select></label></div>
+  <label>Ваше имя<input required placeholder="Как к вам обращаться"></label>
+  <label>Телефон<input required type="tel" placeholder="+7 (___) ___-__-__"></label>
+  <button class="btn btn-ac" style="justify-content:center">Получить расчёт</button>
+  <div class="ok">Спасибо! Менеджер свяжется с вами в течение 15 минут.</div>
+  <p class="note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+ </form>
+</div></div></section>
+
+<section id="reviews" style="padding-top:0"><div class="w">
+ <div class="head"><div><div class="eyebrow">Отзывы</div><h2 style="margin-top:12px">Нам доверяют</h2></div></div>
+ <div class="revs">
+  <div class="card rev"><div class="stars">★★★★★</div><p>«Привезли Monjaro на неделю раньше срока. Каждый этап присылали фото, цена в итоге совпала с договором до рубля.»</p><div class="who"><span class="ava">А</span><div>Алексей К.<small>Geely Monjaro · Екатеринбург</small></div></div></div>
+  <div class="card rev"><div class="stars">★★★★★</div><p>«Боялась брать авто из Китая, но менеджер объяснил всё по шагам. Машина пришла в идеальном состоянии.»</p><div class="who"><span class="ava">М</span><div>Марина С.<small>Haval Jolion · Казань</small></div></div></div>
+  <div class="card rev"><div class="stars">★★★★★</div><p>«Сравнивал с тремя компаниями, здесь самая прозрачная смета. Документы оформили без моего участия.»</p><div class="who"><span class="ava">Д</span><div>Дмитрий П.<small>Chery Tiggo 7 · Москва</small></div></div></div>
+ </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="w faq">
+ <div><div class="eyebrow">Вопросы</div><h2 style="margin-top:12px">Частые вопросы</h2></div>
+ <div>
+  <details open><summary>Сколько стоит доставка и растаможка?</summary><p>Всё входит в цену «под ключ», которую мы фиксируем в договоре. Отдельно вы платите только за доставку до двери, если она нужна.</p></details>
+  <details><summary>Как проходит оплата?</summary><p>Частями: предоплата после подбора, остаток после прибытия авто в Россию. Все платежи по договору и с чеками.</p></details>
+  <details><summary>Можно ли посмотреть авто до покупки?</summary><p>Да. Наш специалист в Китае проверяет машину и присылает подробный видеоотчёт, можно подключиться по видеосвязи.</p></details>
+  <details><summary>Что с гарантией и сервисом?</summary><p>Гарантия 2 года. Обслуживание у официальных дилеров марки или у наших партнёров в вашем городе.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="w"><a href="#" class="logo"><svg viewBox="0 0 26 26"><path d="M13 2 2 24h6.2L13 13.6 17.8 24H24z" fill="#3D82F6"/><path d="M13 13.6 10.4 19h5.2z" fill="#EEF1F6"/></svg>AUTOLINE</a><span>Концепт сайта · дизайн и вёрстка oatline</span><span>© 2026</span></div></footer>
+<script>document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on')})</script>
+</body>
+</html>

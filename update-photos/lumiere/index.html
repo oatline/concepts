@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMIÈRE · Клиника эстетической медицины</title>
+<meta name="description" content="Клиника эстетической медицины LUMIÈRE: инъекционные и аппаратные процедуры, естественный результат.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EFE9;--bg2:#EBE3DA;--card:#FBF8F4;--ink:#3B2F27;--mut:#8A7A6E;--line:#DDD1C5;--ac:#7A5A45;--ac2:#5E4434}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.7 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:"Cormorant Garamond",serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.2vw,54px)}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:400}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font:400 15px Onest;border:1px solid transparent;cursor:pointer;transition:.3s}
+.btn-ac{background:var(--ac);color:#FBF8F4}.btn-ac:hover{background:var(--ac2)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:none}.btn-line:hover{background:var(--ink);color:var(--bg)}
+.link{display:inline-flex;gap:8px;align-items:center;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:3px}
+.link:hover{border-color:var(--ink)}
+header{position:sticky;top:0;z-index:20;background:rgba(244,239,233,.86);backdrop-filter:blur(12px)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.logo{font:500 24px "Cormorant Garamond";letter-spacing:.14em}
+nav{display:flex;gap:30px;font-size:14px;color:var(--mut)}nav a:hover{color:var(--ink)}
+.burger{display:none;background:none;border:0;cursor:pointer;color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1fr;height:clamp(560px,calc(100vh - 78px),780px)}
+.hero .t{display:flex;flex-direction:column;justify-content:center;padding:64px 64px 64px max(28px,calc((100vw - 1200px)/2 + 28px))}
+.hero h1{font-size:clamp(52px,7vw,104px);margin:22px 0 26px}
+.hero h1 i{font-style:italic;color:var(--ac)}
+.hero p{font-size:18px;color:var(--mut);max-width:34ch;margin-bottom:38px}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.hero .ph .tag{position:absolute;left:28px;bottom:28px;background:rgba(251,248,244,.85);backdrop-filter:blur(8px);padding:16px 20px;border-radius:16px;font-size:13px;max-width:240px}
+.hero .ph .tag b{display:block;font:500 28px "Cormorant Garamond"}
+section{padding:110px 0}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
+.about p{color:var(--mut);margin:24px 0 30px;max-width:46ch}
+.about img{border-radius:24px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.nums{display:flex;gap:44px;margin-bottom:32px}.nums b{display:block;font:500 42px "Cormorant Garamond";line-height:1}.nums span{font-size:13px;color:var(--mut)}
+/* procedures */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.procs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.proc{background:var(--card);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;min-height:280px;transition:.3s}
+.proc:hover{background:#fff;transform:translateY(-4px)}
+.proc svg{width:34px;height:34px;stroke:var(--ac);fill:none;stroke-width:1.2;margin-bottom:auto}
+.proc h3{font-size:28px;margin:40px 0 10px}.proc p{font-size:14px;color:var(--mut)}
+.proc .from{margin-top:18px;font-size:14px;color:var(--ink);display:flex;justify-content:space-between}
+/* before after */
+.ba{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.ba p{color:var(--mut);margin:22px 0 28px;max-width:40ch}
+.cmp{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:5/4;user-select:none;background:#ddd}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 50% 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
+.cmp .bar:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--ac);font-size:18px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.cmp .l1,.cmp .l2{position:absolute;bottom:18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:rgba(251,248,244,.85);padding:6px 12px;border-radius:999px}
+.cmp .l1{left:18px}.cmp .l2{right:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mut);background:none;cursor:pointer;font-family:inherit}.tab.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* doctors */
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.doc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:22px;margin-bottom:18px}
+.doc h3{font-size:28px}.doc span{font-size:14px;color:var(--mut)}
+/* why */
+.why{background:var(--bg2)}
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.wg b{display:block;font:400 64px/1 "Cormorant Garamond";color:var(--ac);margin-bottom:18px}
+.wg h3{font-size:24px;margin-bottom:10px}.wg p{font-size:14px;color:var(--mut)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:var(--card);border-radius:22px;padding:34px}
+.rev q{display:block;font:400 24px/1.3 "Cormorant Garamond";quotes:"«" "»"}
+.rev .who{margin-top:24px;font-size:14px}.rev .who span{color:var(--mut);display:block;font-size:13px}
+/* cta */
+.cta{background:var(--ink);color:#F4EFE9;border-radius:32px;padding:72px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(196,150,110,.35),transparent)}
+.cta p{color:#C9B9AA;margin-top:18px;max-width:38ch}
+.cta form{display:grid;gap:14px;position:relative}
+.cta input,.cta select{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:15px 18px;color:#F4EFE9;font:inherit;outline:none}
+.cta select option{color:#3B2F27}
+.cta input::placeholder{color:#a8988a}
+.cta .btn{background:#F4EFE9;color:var(--ink);justify-content:center}.cta .btn:hover{background:#fff}
+.ok{display:none;color:#d9c4b0;font-size:14px}
+footer{padding:56px 0 40px}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--mut);font-size:14px;align-items:center;border-top:1px solid var(--line);padding-top:32px}
+@media(max-width:1000px){.hero{grid-template-columns:1fr;height:auto}.hero .ph{height:62vh;order:-1}.hero .t{padding:44px 28px}.about,.ba,.cta{grid-template-columns:1fr;gap:40px}.procs,.wg{grid-template-columns:1fr 1fr}.docs,.revs{grid-template-columns:1fr 1fr}.cta{padding:44px 32px}}
+@media(max-width:680px){nav,header .btn{display:none}.burger{display:block}nav.open{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:var(--bg);padding:20px 28px}section{padding:72px 0}.procs,.wg,.docs,.revs{grid-template-columns:1fr}.proc{min-height:0}.proc h3{margin-top:24px}.docs{grid-auto-flow:column;grid-auto-columns:78%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory}.doc{scroll-snap-align:start}.nums{gap:28px}.cta{border-radius:24px;padding:36px 24px}}
+.cmp .top{filter:saturate(.7) contrast(.9) brightness(1.03) sepia(.12) blur(.5px)}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <a href="#" class="logo">LUMIÈRE</a>
+ <nav id="nav"><a href="#about">О клинике</a><a href="#procs">Процедуры</a><a href="#ba">До и после</a><a href="#docs">Специалисты</a><a href="#reviews">Отзывы</a></nav>
+ <a href="#book" class="btn btn-ac">Записаться</a>
+ <button class="burger" aria-label="Меню" onclick="nav.classList.toggle('open')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></header>
+
+<main>
+<section class="hero" style="padding:0">
+ <div class="t">
+  <div class="eyebrow">Клиника эстетической медицины</div>
+  <h1>Красота<br><i>без спешки</i></h1>
+  <p>Деликатные процедуры для естественного результата. Сначала консультация и план, потом ничего лишнего.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="#book" class="btn btn-ac">Записаться к врачу <span>→</span></a><a href="#procs" class="btn btn-line">Процедуры</a></div>
+ </div>
+ <div class="ph"><img src="https://images.unsplash.com/photo-1674932668403-33398b81c92f?auto=format&fit=crop&w=2000&q=80" alt="Портрет пациентки клиники"><div class="tag"><b>4,9 ★</b>средняя оценка по 600+ отзывам</div></div>
+</section>
+
+<section id="about"><div class="w about">
+ <div><div class="eyebrow">О клинике</div><h2 style="margin-top:16px">Пространство, где эстетика встречается с заботой</h2><p>Мы не меняем внешность, а подчёркиваем то, что уже есть. Каждый план процедур врач составляет индивидуально и объясняет, зачем нужен каждый шаг.</p>
+ <div class="nums"><div><b>12</b><span>лет практики</span></div><div><b>8</b><span>врачей</span></div><div><b>15 000</b><span>пациентов</span></div></div>
+ <a href="#docs" class="link">Познакомиться с командой →</a></div>
+ <img src="https://images.unsplash.com/photo-1719760518176-e124a5bcd025?auto=format&fit=crop&w=1400&q=80" alt="Интерьер клиники LUMIÈRE">
+</div></section>
+
+<section id="procs" style="padding-top:0"><div class="w">
+ <div class="head"><div><div class="eyebrow">Процедуры</div><h2 style="margin-top:14px">Что мы делаем</h2></div><a href="#book" class="link">Все услуги и цены →</a></div>
+ <div class="procs">
+  <a href="#book" class="proc"><svg viewBox="0 0 32 32"><path d="M24 4l4 4M22 6l4 4-13 13H9v-4zM9 23l-5 5M17 10l4 4"/></svg><h3>Инъекционные процедуры</h3><p>Ботулинотерапия, контурная пластика, биоревитализация.</p><div class="from"><span>от 9 500 ₽</span><span>→</span></div></a>
+  <a href="#book" class="proc"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5"/><path d="M16 5v6M16 21v6"/></svg><h3>Аппаратная косметология</h3><p>RF-лифтинг, SMAS, лазерное омоложение.</p><div class="from"><span>от 7 000 ₽</span><span>→</span></div></a>
+  <a href="#book" class="proc"><svg viewBox="0 0 32 32"><path d="M16 4c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14z"/></svg><h3>Эстетическая дерматология</h3><p>Лечение акне, пигментации и купероза.</p><div class="from"><span>от 4 500 ₽</span><span>→</span></div></a>
+  <a href="#book" class="proc"><svg viewBox="0 0 32 32"><path d="M12 4h8v5l3 4v15H9V13l3-4z"/><path d="M9 18h14"/></svg><h3>Уходовые процедуры</h3><p>Пилинги, массаж лица, профессиональный уход.</p><div class="from"><span>от 3 500 ₽</span><span>→</span></div></a>
+ </div>
+</div></section>
+
+<section id="ba" style="padding-top:0"><div class="w ba">
+ <div><div class="eyebrow">До и после</div><h2 style="margin-top:14px">Результат, который выглядит естественно</h2><p>Потяните ползунок, чтобы сравнить. Фото без ретуши, с согласия пациентов.</p>
+  <div class="tabs"><button class="tab on">Биоревитализация</button><button class="tab">Пилинг</button><button class="tab">RF-лифтинг</button></div></div>
+ <div class="cmp" id="cmp"><img src="https://images.unsplash.com/photo-1643684391140-c5056cfd3436?auto=format&fit=crop&w=1400&q=80" alt="После процедуры"><img class="top" src="https://images.unsplash.com/photo-1643684391140-c5056cfd3436?auto=format&fit=crop&w=1400&q=80" alt="До процедуры"><span class="bar"></span><span class="l1">До</span><span class="l2">После</span><input type="range" min="0" max="100" value="50" aria-label="Сравнить до и после"></div>
+</div></section>
+
+<section id="docs" style="padding-top:0"><div class="w">
+ <div class="head"><div><div class="eyebrow">Специалисты</div><h2 style="margin-top:14px">Врачи, которым доверяют</h2></div><a href="#book" class="link">Все специалисты →</a></div>
+ <div class="docs">
+  <div class="doc"><img src="https://images.unsplash.com/photo-1673865641073-4479f93a7776?auto=format&fit=crop&w=900&q=80" alt="Анна Белова"><h3>Анна Белова</h3><span>Главный врач, дерматокосметолог · 14 лет</span></div>
+  <div class="doc"><img src="https://images.unsplash.com/photo-1757125736482-328a3cdd9743?auto=format&fit=crop&w=900&q=80" alt="Екатерина Морозова"><h3>Екатерина Морозова</h3><span>Косметолог-эстетист · 9 лет</span></div>
+  <div class="doc"><img src="https://images.unsplash.com/photo-1623854767648-e7bb8009f0db?auto=format&fit=crop&w=900&q=80" alt="Ольга Ветрова"><h3>Ольга Ветрова</h3><span>Врач-косметолог, трихолог · 11 лет</span></div>
+ </div>
+</div></section>
+
+<section class="why"><div class="w">
+ <div class="head"><div><div class="eyebrow">Почему LUMIÈRE</div><h2 style="margin-top:14px">Спокойно, бережно, честно</h2></div></div>
+ <div class="wg">
+  <div><b>01</b><h3>Индивидуальный план</h3><p>Только те процедуры, которые действительно нужны вам.</p></div>
+  <div><b>02</b><h3>Сертифицированные препараты</h3><p>Оригинальные средства, вскрываем при вас.</p></div>
+  <div><b>03</b><h3>Комфортная атмосфера</h3><p>Отдельные кабинеты и никакой очереди.</p></div>
+  <div><b>04</b><h3>Сопровождение</h3><p>Врач на связи после процедуры и до результата.</p></div>
+ </div>
+</div></section>
+
+<section id="reviews"><div class="w">
+ <div class="head"><div><div class="eyebrow">Отзывы</div><h2 style="margin-top:14px">Что говорят пациенты</h2></div></div>
+ <div class="revs">
+  <div class="rev"><q>Профессиональный подход и внимание к деталям. Врач отговорила от лишнего, и результат получился очень естественным.</q><div class="who">Анастасия К.<span>Биоревитализация</span></div></div>
+  <div class="rev"><q>Впервые в клинике мне подробно объяснили каждый шаг. Атмосфера как в хорошем отеле.</q><div class="who">Мария Л.<span>RF-лифтинг</span></div></div>
+  <div class="rev"><q>Хожу уже второй год. Кожа стала ровнее, и никто не догадывается, что я что-то делаю.</q><div class="who">Елена В.<span>Курс пилингов</span></div></div>
+ </div>
+</div></section>
+
+<section id="book" style="padding-top:0"><div class="w"><div class="cta">
+ <div><div class="eyebrow" style="color:#b8a596">Первый шаг</div><h2 style="margin-top:14px">Запишитесь<br>на консультацию</h2><p>Врач осмотрит кожу, ответит на вопросы и составит план. Консультация 2 000 ₽, при процедуре в тот же день бесплатно.</p></div>
+ <form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.reset()">
+  <input required placeholder="Ваше имя"><input required type="tel" placeholder="Телефон">
+  <select><option>Консультация косметолога</option><option>Инъекционные процедуры</option><option>Аппаратная косметология</option><option>Дерматология</option></select>
+  <button class="btn">Записаться →</button><span class="ok">Спасибо! Администратор перезвонит в течение часа.</span>
+ </form>
+</div></div></section>
+</main>
+<footer><div class="w"><span class="logo" style="color:var(--ink)">LUMIÈRE</span><span>Концепт сайта · дизайн и вёрстка oatline</span><span>© 2026</span></div></footer>
+<script>
+const c=document.getElementById('cmp'),r=c.querySelector('input'),t=c.querySelector('.top'),b=c.querySelector('.bar');
+r.oninput=()=>{t.style.clipPath=`inset(0 ${100-r.value}% 0 0)`;b.style.left=r.value+'%'};
+document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tab').forEach(y=>y.classList.remove('on'));x.classList.add('on')});
+</script>
+</body>
+</html>
