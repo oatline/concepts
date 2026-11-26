@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZERNO · Пекарня и кофейня</title>
+<meta name="description" content="ZERNO: пекарня и кофейня. Хлеб на закваске, круассаны и выпечка каждое утро. Доставка по городу за 60 минут.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Onest:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFE6D8;--bg2:#E6D9C5;--card:#F8F2E8;--ink:#2E2219;--mut:#7C6A58;--line:#DCCCB5;--ol:#3F4A2E;--ol2:#2F3822;--ac:#B9783F}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.7 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+.w{max-width:1220px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:Cormorant,serif;font-weight:500;line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(38px,4.6vw,62px)}
+h2 em,h1 em{font-style:italic;color:var(--ac)}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:999px;font:400 15px Onest;border:0;cursor:pointer;transition:.3s}
+.btn-ol{background:var(--ol);color:#F3EBDD}.btn-ol:hover{background:var(--ol2)}
+.btn-ln{border:1px solid var(--ink);color:var(--ink);background:none}.btn-ln:hover{background:var(--ink);color:var(--bg)}
+.bar{background:var(--ol);color:#E9E1CF;font-size:13px;text-align:center;padding:9px 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(239,230,216,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{font:600 30px Cormorant;letter-spacing:.08em;line-height:1;display:flex;align-items:center;gap:10px}
+.logo svg{color:var(--ac)}
+nav{display:flex;gap:30px;font-size:14px;color:var(--mut)}nav a:hover{color:var(--ink)}
+.cart{display:flex;align-items:center;gap:10px;font-size:14px;background:var(--card);padding:10px 18px;border-radius:999px;border:1px solid var(--line)}
+.cart b{background:var(--ol);color:#fff;font-weight:500;font-size:12px;min-width:22px;height:22px;border-radius:50%;display:grid;place-items:center;transition:.3s}
+.cart b.pop{transform:scale(1.35)}
+.burger{display:none;background:none;border:0;cursor:pointer;color:var(--ink)}
+.hero{padding:36px 0 24px}
+.hero .g{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(64px,8.4vw,124px);margin:22px 0 24px}
+.hero p{font-size:19px;color:var(--mut);max-width:30ch;margin-bottom:36px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ph{position:relative}
+.hero .ph img{width:100%;aspect-ratio:1/1.02;object-fit:cover;border-radius:220px 220px 32px 32px}
+.stamp{position:absolute;left:-36px;bottom:40px;width:132px;height:132px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;text-align:center;font:500 15px/1.2 Onest;transform:rotate(-10deg);box-shadow:0 18px 40px rgba(90,55,20,.25)}
+.stamp b{display:block;font:600 40px/1 Cormorant}
+.tag{position:absolute;right:20px;top:40px;background:var(--card);border-radius:18px;padding:14px 18px;font-size:13px;box-shadow:0 14px 30px rgba(60,40,20,.12)}
+.tag b{display:block;font:600 22px Cormorant}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:64px}
+.feat div{padding:28px 24px;border-right:1px solid var(--line)}.feat div:last-child{border-right:0}
+.feat b{display:block;font:600 26px Cormorant;margin-bottom:4px}.feat span{font-size:14px;color:var(--mut)}
+section{padding:100px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:none;font:400 14px Onest;color:var(--ink);cursor:pointer}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.p{background:var(--card);border-radius:28px;padding:14px 14px 22px;transition:.3s;display:flex;flex-direction:column}
+.p:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(80,55,25,.12)}
+.p .im{position:relative}
+.p img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px}
+.p .lb{position:absolute;left:12px;top:12px;background:var(--card);font-size:12px;padding:5px 12px;border-radius:999px}
+.p .b{padding:18px 8px 0;flex:1;display:flex;flex-direction:column}
+.p h3{font-size:28px;margin-bottom:4px}.p p{font-size:14px;color:var(--mut);flex:1}
+.p .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.p .row b{font:600 26px Cormorant}
+.add{background:var(--ol);color:#F3EBDD;border:0;border-radius:999px;padding:11px 18px;font:400 14px Onest;cursor:pointer;transition:.3s}.add:hover{background:var(--ol2)}.add.done{background:var(--ac)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:32px}
+.about p{color:var(--mut);margin:22px 0;max-width:44ch}
+.steps{list-style:none;padding:0;margin-top:30px;display:grid;gap:14px}
+.steps li{display:flex;gap:18px;align-items:flex-start;padding:18px 20px;background:var(--card);border-radius:20px}
+.steps li i{font:italic 600 28px/1 Cormorant;color:var(--ac);min-width:36px}
+.steps li b{display:block;font-weight:500}.steps li span{font-size:14px;color:var(--mut)}
+.dlv{background:var(--ol);color:#EFE6D8;border-radius:36px;padding:64px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;position:relative;overflow:hidden}
+.dlv:after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;border:1px solid rgba(239,230,216,.15);box-shadow:0 0 0 60px rgba(239,230,216,.04)}
+.dlv .eyebrow{color:#BFC4A8}
+.dlv p{color:#CED2BC;margin-top:18px;max-width:40ch}
+.zones{display:grid;gap:12px;position:relative;z-index:1}
+.zones>div{display:flex;justify-content:space-between;gap:16px;padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.zones b{font-weight:500}.zones span{color:#BFC4A8;font-size:14px}
+.promo{background:var(--ac);color:#fff;border-radius:36px;padding:56px 64px;display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.promo h2{font-size:clamp(40px,5vw,68px)}
+.promo p{opacity:.9;margin-top:10px}
+.promo form{display:flex;gap:10px;flex-wrap:wrap}
+.promo input{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:15px 22px;color:#fff;font:inherit;outline:none;min-width:240px}
+.promo input::placeholder{color:#fbe6d4}
+.promo .btn{background:#fff;color:var(--ink);justify-content:center}
+.ok{display:none;width:100%;font-size:14px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:var(--card);border-radius:26px;padding:32px}
+.rev .st{color:var(--ac);letter-spacing:3px;margin-bottom:12px}
+.rev p{font-size:15px}.rev .who{margin-top:20px;font-size:14px;font-weight:500}.rev .who span{display:block;font-weight:300;font-size:12px;color:var(--mut)}
+footer{padding:56px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h4{font:500 13px Onest;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+footer .bt{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+@media(max-width:1000px){.hero .g,.about,.dlv{grid-template-columns:1fr;gap:40px}.menu{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.feat div:nth-child(2){border-right:0}.feat div:nth-child(-n+2){border-bottom:1px solid var(--line)}.revs{grid-template-columns:1fr 1fr}footer .g{grid-template-columns:1fr 1fr}.stamp{left:16px}}
+@media(max-width:680px){nav,.cart span{display:none}.burger{display:block}nav.open{display:flex;flex-direction:column;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:20px 28px;border-bottom:1px solid var(--line)}section{padding:72px 0}.hero{padding-top:24px}.hero .ph img{border-radius:160px 160px 26px 26px}.stamp{width:104px;height:104px;font-size:13px;bottom:20px}.stamp b{font-size:32px}.tag{top:20px;right:12px}.feat{margin-top:44px}.feat div{padding:20px 14px}.menu{gap:12px}.p{border-radius:22px;padding:10px 10px 16px}.p h3{font-size:22px}.p p{display:none}.p .row{flex-direction:column;align-items:stretch;gap:10px}.add{padding:10px 12px}.revs{grid-template-columns:1fr}.dlv,.promo{padding:36px 24px;border-radius:28px}.promo form{flex-direction:column;width:100%}.promo input{min-width:0;width:100%}.zones>div{padding:16px 18px}footer .g{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar">Свежая выпечка с 7:30 · Доставка по городу за 60 минут</div>
+<header><div class="w">
+ <a href="#" class="logo"><svg width="22" height="30" viewBox="0 0 22 30" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 29V6M11 10c-4-1-6-4-6-8 4 1 6 4 6 8zm0 0c4-1 6-4 6-8-4 1-6 4-6 8zm0 7c-4-1-6-4-6-8 4 1 6 4 6 8zm0 0c4-1 6-4 6-8-4 1-6 4-6 8zm0 7c-4-1-6-4-6-8 4 1 6 4 6 8zm0 0c4-1 6-4 6-8-4 1-6 4-6 8z"/></svg>ZERNO</a>
+ <nav id="nav"><a href="#menu">Меню</a><a href="#about">О пекарне</a><a href="#delivery">Доставка</a><a href="#reviews">Отзывы</a><a href="#contacts">Адреса</a></nav>
+ <a href="#menu" class="cart"><span>Корзина</span><b id="cnt">0</b></a>
+ <button class="burger" aria-label="Меню" onclick="nav.classList.toggle('open')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></header>
+<main>
+<section class="hero"><div class="w">
+ <div class="g">
+  <div><div class="eyebrow">Пекарня и кофейня · с 2019 года</div><h1>Хлеб<br><em>с утра</em></h1><p>Печём на живой закваске каждое утро. Круассаны, булочки и кофе, ради которых хочется проснуться пораньше.</p>
+   <div class="acts"><a href="#menu" class="btn btn-ol">Смотреть меню →</a><a href="#delivery" class="btn btn-ln">Доставка</a></div></div>
+  <div class="ph"><img src="img/hero.jpg" alt="Свежий хлеб и выпечка ZERNO"><div class="tag"><b>7:30</b>первая выпечка</div><div class="stamp"><div><b>−10%</b>на первый<br>заказ</div></div></div>
+ </div>
+ <div class="feat"><div><b>48 часов</b><span>ферментация закваски</span></div><div><b>Без дрожжей</b><span>и улучшителей в хлебе</span></div><div><b>60 минут</b><span>доставка по городу</span></div><div><b>4,9 ★</b><span>рейтинг на картах</span></div></div>
+</div></section>
+
+<section id="menu" style="padding-top:60px"><div class="w">
+ <div class="head"><div><div class="eyebrow">Меню</div><h2 style="margin-top:14px">Сегодня <em>из печи</em></h2></div>
+  <div class="chips"><button class="chip on">Всё</button><button class="chip">Выпечка</button><button class="chip">Хлеб</button><button class="chip">Напитки</button></div></div>
+ <div class="menu">
+  <div class="p"><div class="im"><img src="img/p1.jpg" alt="Круассан"><span class="lb">Хит</span></div><div class="b"><h3>Круассан</h3><p>Французское масло 82%, 27 слоёв и хрустящая корочка.</p><div class="row"><b>290 ₽</b><button class="add">В корзину</button></div></div></div>
+  <div class="p"><div class="im"><img src="img/p2.jpg" alt="Булочка с корицей"></div><div class="b"><h3>Синнабон</h3><p>Мягкое тесто, цейлонская корица и сливочный крем.</p><div class="row"><b>320 ₽</b><button class="add">В корзину</button></div></div></div>
+  <div class="p"><div class="im"><img src="img/p3.jpg" alt="Хлеб на закваске"><span class="lb">На закваске</span></div><div class="b"><h3>Хлеб на закваске</h3><p>Пшеничный с цельнозерновой мукой, 700 г.</p><div class="row"><b>390 ₽</b><button class="add">В корзину</button></div></div></div>
+  <div class="p"><div class="im"><img src="img/p4.jpg" alt="Матча латте"></div><div class="b"><h3>Матча латте</h3><p>Японская церемониальная матча на овсяном молоке.</p><div class="row"><b>370 ₽</b><button class="add">В корзину</button></div></div></div>
+ </div>
+</div></section>
+
+<section id="about" style="padding-top:0"><div class="w about">
+ <div class="ph"><img src="img/wheat.jpg" alt="Пшеница"></div>
+ <div><div class="eyebrow">О пекарне</div><h2 style="margin-top:14px">Простые продукты<br>и <em>много времени</em></h2>
+  <p>Мы не торопим тесто. Мука от фермеров Алтая, вода, соль и закваска, которой уже шесть лет. Остальное делают руки пекарей и терпение.</p>
+  <ul class="steps">
+   <li><i>01</i><div><b>Замес вечером</b><span>Тесто отдыхает всю ночь и набирает вкус.</span></div></li>
+   <li><i>02</i><div><b>Выпечка на камне</b><span>Подовая печь даёт ту самую хрустящую корку.</span></div></li>
+   <li><i>03</i><div><b>На полке к 7:30</b><span>Всё, что не продали за день, отдаём в фонды.</span></div></li>
+  </ul></div>
+</div></section>
+
+<section id="delivery" style="padding-top:0"><div class="w"><div class="dlv">
+ <div><div class="eyebrow">Доставка</div><h2 style="margin-top:14px">Тёплый хлеб<br>к вашему столу</h2><p>Собираем заказ из свежей выпечки и привозим в термосумке. Можно выбрать время к завтраку, начиная с 8:00.</p><a href="#menu" class="btn" style="background:#EFE6D8;color:var(--ol);margin-top:30px">Собрать заказ →</a></div>
+ <div class="zones"><div><div><b>Центр</b><br><span>до 40 минут</span></div><b>бесплатно</b></div><div><div><b>В пределах города</b><br><span>до 60 минут</span></div><b>190 ₽</b></div><div><div><b>Заказ от 1 500 ₽</b><br><span>в любую зону</span></div><b>бесплатно</b></div></div>
+</div></div></section>
+
+<section id="reviews" style="padding-top:0"><div class="w">
+ <div class="head"><div><div class="eyebrow">Отзывы</div><h2 style="margin-top:14px">Что говорят гости</h2></div></div>
+ <div class="revs">
+  <div class="rev"><div class="st">★★★★★</div><p>Лучшие круассаны в городе, без преувеличения. Беру каждое утро по дороге на работу.</p><div class="who">Марина<span>постоянный гость</span></div></div>
+  <div class="rev"><div class="st">★★★★★</div><p>Хлеб на закваске стоит своих денег: свежий три дня и не черствеет. Заказываем домой каждую неделю.</p><div class="who">Андрей<span>доставка</span></div></div>
+  <div class="rev"><div class="st">★★★★★</div><p>Уютно, вкусно пахнет и очень вежливые бариста. Матча латте тут правда хорошая.</p><div class="who">Ксения<span>кофейня</span></div></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="w"><div class="promo">
+ <div><h2>−10% на первый заказ</h2><p>Оставьте e-mail, и мы пришлём промокод на доставку.</p></div>
+ <form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block'"><input required type="email" placeholder="Ваш e-mail"><button class="btn">Получить код</button><span class="ok">Готово! Промокод уже летит на почту.</span></form>
+</div></div></section>
+</main>
+<footer id="contacts"><div class="w">
+ <div class="g">
+  <div><span class="logo" style="color:var(--ink)">ZERNO</span><p style="margin-top:14px;max-width:30ch">Пекарня и кофейня. Хлеб на закваске и выпечка каждое утро.</p></div>
+  <div><h4>Адреса</h4>ул. Пекарская, 12<br>пр. Мира, 48</div>
+  <div><h4>Часы</h4>Пн–Пт 7:30–21:00<br>Сб–Вс 8:00–21:00</div>
+  <div><h4>Меню</h4>Выпечка<br>Хлеб<br>Напитки</div>
+ </div>
+ <div class="bt"><span>Концепт сайта · дизайн и вёрстка oatline</span><span>© 2026 ZERNO</span></div>
+</div></footer>
+<script>
+let n=0;const c=document.getElementById('cnt');
+document.querySelectorAll('.add').forEach(b=>b.onclick=()=>{n++;c.textContent=n;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),250);b.textContent='Добавлено ✓';b.classList.add('done');setTimeout(()=>{b.textContent='В корзину';b.classList.remove('done')},1400)});
+document.querySelectorAll('.chip').forEach(s=>s.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));s.classList.add('on')});
+</script>
+</body>
+</html>
